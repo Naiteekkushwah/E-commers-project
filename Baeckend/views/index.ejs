@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickKart shop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .wrapper {
+      transition: background 0.3s ease, color 0.3s ease;
+      background: #ffffff;
+      color: #000000;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .wrapper.dark {
+      background: #121212;
+      color: #ffffff;
+    }
+
+    #theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #theme-toggle label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #theme-toggle input[type="checkbox"] {
+      width: 40px;
+      height: 20px;
+      appearance: none;
+      background: #ccc;
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+      outline: none;
+    }
+
+    #theme-toggle input[type="checkbox"]::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      top: 1px;
+      left: 1px;
+      transition: 0.3s;
+    }
+
+    #theme-toggle input[type="checkbox"]:checked::before {
+      left: 21px;
+    }
+
+    #theme-toggle input[type="checkbox"]:checked {
+      background: #333;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    #main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    #singup, #login {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      transition: background 0.3s ease;
+    }
+
+    .wrapper.dark #singup,
+    .wrapper.dark #login {
+      background: #1e1e1e;
+    }
+
+    form input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      background: #dbdbdd;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #000;
+    }
+
+    .wrapper.dark form input {
+      background: #333;
+      color: #fff;
+    }
+
+    form button {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      background: #038dff;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    form button:hover {
+      background: #026fd1;
+    }
+
+    @media (max-width: 768px) {
+      #main {
+        flex-direction: column;
+      }
+
+      #singup, #login {
+        width: 90%;
+      }
+    }
+    .flash {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+    animation: fadeOut 6s forwards;
+    z-index: 9999;
+  }
+
+  @keyframes fadeOut {
+    0% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-20px); }
+  }
+
+  </style>
+</head>
+<body>
+ <% if (accountd && accountd.length > 0) { %>
+  <div id="flash-message" class="flash" style="background-color:rgb(0, 255, 13);">
+    <%= accountd[0] %>
+  </div>
+<% } %>
+ <% if (create && create.length > 0) { %>
+  <div id="flash-message" class="flash"  style="background-color:rgb(0, 255, 13);">
+    <%= create[0] %>
+  </div>
+<% } %>
+<% if (validetion && validetion.length > 0) { %>
+ <div id="flash-message" class="flash" style="background-color:rgb(255, 35, 20);">
+    <%= validetion[0] %>
+  </div>
+<% } %>
+
+
+  <div class="wrapper" id="wrapper">
+    <div id="theme-toggle">
+      <label for="mode">Dark Mode</label>
+      <input type="checkbox" id="mode" onchange="document.getElementById('wrapper').classList.toggle('dark')" />
+    </div>
+
+    <h1>QuickKart</h1>
+    <div id="main">
+      <div id="singup">
+        <h1>Welcome to <span style="color: rgb(35, 151, 247);">QuickKart</span><br />
+          <span style="font-size: 16px;">Create your Account</span>
+        </h1>
+        <form action="/E-/singup" method="post">
+          <input type="text" placeholder="Full Name Enter" name="Fullname" required/>
+          <input type="email" placeholder="Email Enter" name="email" required/>
+          <input type="password" placeholder="Password Enter 8 latter" name="password" required />
+          <button>Create My Account</button>
+        </form>
+      </div>
+
+      <div id="login">
+        <h1 style="text-decoration: underline;">Login your Account</h1>
+        <form action="/E-/login" method="post">
+          <input type="email" placeholder="Email Enter" name="email" required/>
+          <input type="password" placeholder="Password Enter 8 latter" name="password" required/>
+          <button>Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="js.js"></script>
+</body>
+</html>
